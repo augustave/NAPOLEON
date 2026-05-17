@@ -1,0 +1,579 @@
+/* ── NAPOLEON · ARCHIVUM — museum plate on aged stucco wall ── */
+
+:root {
+  /* Mineral palette: chalky bone, gesso, plaster */
+  --bone:           #EDE3CF;
+  --bone-2:         #DDD1B5;
+  --bone-shadow:    #B8A98A;
+  --bone-edge:      #8B7A55;
+
+  /* Anchor inks */
+  --ink:            #1F1A12;
+  --navy:           #1A2240;
+  --navy-d:         #0E1430;
+  --crimson:        #A4252C;
+  --crimson-d:      #6F151B;
+  --brass:          #B58A2F;
+  --brass-d:        #826226;
+  --brass-deep:     #4F3B14;
+  --brass-bright:   #D6AF55;
+
+  /* Type stacks */
+  --display:  "Cormorant Garamond", "EB Garamond", "Didot", Georgia, serif;
+  --body:     "EB Garamond", "Cormorant Garamond", "Caslon", Georgia, serif;
+  --script:   "Pinyon Script", "Allura", cursive;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { width: 100%; height: 100%; overflow: hidden; }
+
+body {
+  background: var(--bone);
+  color: var(--ink);
+  font-family: var(--body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ──────────────────────────────────────────────────────────
+   LAYER 0 — Full-bleed weathered stucco wall
+   ────────────────────────────────────────────────────────── */
+.wall {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.wall-texture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Soft perimeter vignette — anchors the eye centrally without 3D bevel */
+.wall-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 90% 78% at 50% 50%,
+      transparent 0%,
+      transparent 55%,
+      rgba(60, 44, 22, 0.10) 80%,
+      rgba(60, 44, 22, 0.22) 100%);
+  pointer-events: none;
+}
+
+/* ──────────────────────────────────────────────────────────
+   Hairline columnar rails — barest engraved indication
+   ────────────────────────────────────────────────────────── */
+.rail {
+  position: fixed;
+  top: 6vh;
+  bottom: 6vh;
+  width: 1px;
+  background: var(--bone-edge);
+  opacity: 0.5;
+  z-index: 1;
+}
+.rail-l { left: 5vw; }
+.rail-r { right: 5vw; }
+.rail::before,
+.rail::after {
+  content: '';
+  position: absolute;
+  left: -6px;
+  right: -6px;
+  height: 1px;
+  background: var(--bone-edge);
+  opacity: 0.65;
+}
+.rail::before { top: 0; }
+.rail::after  { bottom: 0; }
+
+/* ──────────────────────────────────────────────────────────
+   LAYER 1 — Title plaque
+   ────────────────────────────────────────────────────────── */
+.title-plaque {
+  position: fixed;
+  top: 5vh;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  text-align: center;
+  color: var(--ink);
+  width: auto;
+  max-width: 90vw;
+}
+
+.title {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(22px, 2.6vw, 34px);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--navy-d);
+  line-height: 1;
+  white-space: nowrap;
+  text-indent: 0.28em;
+}
+
+.title-divider {
+  display: block;
+  margin: 14px auto 8px;
+  width: 180px;
+  height: 12px;
+  color: var(--brass-d);
+  opacity: 0.85;
+}
+
+.subtitle {
+  font-family: var(--body);
+  font-style: italic;
+  font-size: clamp(11px, 1vw, 13px);
+  letter-spacing: 0.08em;
+  color: var(--bone-edge);
+}
+
+/* ──────────────────────────────────────────────────────────
+   LAYER 2 — Plate frame (the payload window)
+   ────────────────────────────────────────────────────────── */
+.plate-frame {
+  position: fixed;
+  top: 22vh;
+  bottom: 18vh;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 78%;
+  max-width: 1120px;
+  z-index: 3;
+}
+
+/* Double engraved rule frame — pure 2D lines, no bevel */
+.plate-rule {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.plate-rule-outer {
+  border: 1px solid var(--navy-d);
+  opacity: 0.78;
+}
+.plate-rule-inner {
+  inset: 8px;
+  border: 1px solid var(--brass-d);
+  opacity: 0.7;
+}
+
+/* Corner fleurons in brass */
+.plate-corner {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  color: var(--brass-d);
+  opacity: 0.85;
+  z-index: 2;
+  pointer-events: none;
+}
+.plate-corner-tl { top: -2px; left: -2px; }
+.plate-corner-tr { top: -2px; right: -2px; transform: rotate(90deg); }
+.plate-corner-bl { bottom: -2px; left: -2px; transform: rotate(-90deg); }
+.plate-corner-br { bottom: -2px; right: -2px; transform: rotate(180deg); }
+
+/* Window: where the payload images live */
+.plate-window {
+  position: absolute;
+  inset: 14px;
+  background: var(--bone);
+  overflow: hidden;
+}
+
+/* ──────────────────────────────────────────────────────────
+   Payload (crate) inside the plate window
+   ────────────────────────────────────────────────────────── */
+.payload {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  /* default for non-active payloads: parked fully above the plate window */
+  transform: translate(-50%, -180%);
+  will-change: transform;
+  display: flex;
+  flex-direction: column;
+}
+
+.crate {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: var(--bone);
+  display: flex;
+  flex-direction: column;
+}
+
+.crate-anchor,
+.crate-corner,
+.crate-stripe {
+  /* not needed in the minimalist composition */
+  display: none;
+}
+
+.crate-head {
+  position: relative;
+  height: 28px;
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--bone-edge);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  font-family: var(--display);
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--navy-d);
+}
+.crate-seq {
+  color: var(--crimson-d);
+  font-weight: 600;
+}
+.crate-status {
+  font-style: italic;
+  text-transform: none;
+  letter-spacing: 0.08em;
+  font-family: var(--body);
+  font-size: 11px;
+  color: var(--bone-edge);
+}
+.crate-status.released { opacity: 0.5; }
+
+.crate-frame {
+  flex: 1;
+  background: var(--bone);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  overflow: hidden;
+  min-height: 0;
+}
+.crate-frame img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.crate-foot {
+  position: relative;
+  height: 24px;
+  flex-shrink: 0;
+  border-top: 1px solid var(--bone-edge);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  font-family: var(--body);
+  font-style: italic;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--bone-edge);
+}
+
+/* ──────────────────────────────────────────────────────────
+   Chains — hairline ink lines
+   ────────────────────────────────────────────────────────── */
+.chains {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+.chain {
+  position: absolute;
+  top: -22vh;       /* extend up beyond the plate, into the title zone */
+  width: 1px;
+  height: 0;
+  background: var(--bone-edge);
+  opacity: 0.7;
+  transform-origin: 50% 0%;
+}
+.chain-l { left: 18%; }
+.chain-r { right: 18%; }
+
+.chain.swaying { animation: chain-sway 7s ease-in-out infinite; }
+.chain-r.swaying { animation-delay: -3.2s; }
+@keyframes chain-sway {
+  0%   { transform: rotate(-0.4deg); }
+  50%  { transform: rotate(0.4deg); }
+  100% { transform: rotate(-0.4deg); }
+}
+
+/* ──────────────────────────────────────────────────────────
+   Doors — heavy archival shutters in deep navy
+   ────────────────────────────────────────────────────────── */
+.doors {
+  position: absolute;
+  inset: 14px;
+  z-index: 6;
+  display: flex;
+  pointer-events: none;
+  visibility: hidden;
+}
+.door {
+  flex: 1;
+  position: relative;
+  background:
+    linear-gradient(180deg, var(--navy-d) 0%, var(--navy) 50%, var(--navy-d) 100%);
+  border: 1px solid var(--brass-deep);
+  box-shadow:
+    inset 0 0 0 1px var(--brass-d),
+    inset 0 0 0 6px var(--navy-d),
+    inset 0 0 0 7px var(--brass-d);
+  overflow: hidden;
+}
+
+/* Subtle stucco texture inside doors so they don't look digitally flat */
+.door::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='d'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch' seed='5'/><feColorMatrix values='0 0 0 0 0.96  0 0 0 0 0.92  0 0 0 0 0.78  0 0 0 0.10 0'/></filter><rect width='100%25' height='100%25' filter='url(%23d)'/></svg>");
+  background-size: 400px 400px;
+  mix-blend-mode: screen;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* The full engraved plate sits inside each door */
+.door-engraving {
+  position: absolute;
+  inset: 14px;
+  width: calc(100% - 28px);
+  height: calc(100% - 28px);
+  color: var(--brass);
+  opacity: 0.85;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.door-l { transform: translateX(-101%); border-right-width: 0; }
+.door-r { transform: translateX(101%);  border-left-width:  0; }
+
+/* Brass seam where doors meet */
+.door-l { box-shadow:
+    inset 0 0 0 1px var(--brass-d),
+    inset 0 0 0 6px var(--navy-d),
+    inset 0 0 0 7px var(--brass-d),
+    inset -3px 0 0 var(--brass);
+}
+.door-r { box-shadow:
+    inset 0 0 0 1px var(--brass-d),
+    inset 0 0 0 6px var(--navy-d),
+    inset 0 0 0 7px var(--brass-d),
+    inset 3px 0 0 var(--brass);
+}
+
+/* ──────────────────────────────────────────────────────────
+   Dust motes
+   ────────────────────────────────────────────────────────── */
+.fx {
+  position: absolute;
+  inset: 14px;
+  z-index: 5;
+  pointer-events: none;
+  overflow: hidden;
+}
+.dust {
+  position: absolute;
+  bottom: 0;
+  width: 35%;
+  height: 80px;
+  background:
+    radial-gradient(ellipse 50% 60% at 50% 80%,
+      rgba(184, 169, 138, 0.30) 0%,
+      rgba(184, 169, 138, 0.12) 45%,
+      transparent 75%);
+  opacity: 0;
+  filter: blur(2px);
+}
+.dust-l { left: 0; }
+.dust-r { right: 0; }
+@keyframes dust-puff {
+  0%   { opacity: 0;    transform: translateY(14px) scale(0.3); }
+  30%  { opacity: 0.85; transform: translateY(0)    scale(1); }
+  100% { opacity: 0;    transform: translateY(-50px) scale(1.7); }
+}
+.dust.puffing { animation: dust-puff 1200ms ease-out forwards; }
+
+/* ──────────────────────────────────────────────────────────
+   LAYER 3 — Caption beneath the plate
+   ────────────────────────────────────────────────────────── */
+.caption {
+  position: fixed;
+  top: calc(82vh + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  width: 78%;
+  max-width: 1120px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0 6px;
+}
+
+.caption-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.caption-key {
+  font-family: var(--display);
+  font-size: 10px;
+  letter-spacing: 0.30em;
+  text-transform: uppercase;
+  color: var(--crimson-d);
+  font-weight: 600;
+}
+
+.caption-val {
+  font-family: var(--display);
+  font-size: 14px;
+  letter-spacing: 0.10em;
+  color: var(--navy-d);
+  font-weight: 500;
+  font-style: italic;
+}
+
+/* ──────────────────────────────────────────────────────────
+   LAYER 4 — Footer: control / gauge / depth
+   ────────────────────────────────────────────────────────── */
+.apparatus {
+  position: fixed;
+  bottom: 4vh;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  width: 78%;
+  max-width: 1120px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 24px;
+}
+
+.control, .depth {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.depth { justify-content: flex-end; }
+
+.control-key {
+  font-family: var(--display);
+  font-size: 10px;
+  letter-spacing: 0.30em;
+  text-transform: uppercase;
+  color: var(--crimson-d);
+  font-weight: 600;
+}
+.control-val {
+  font-family: var(--body);
+  font-style: italic;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: var(--navy-d);
+}
+
+/* Hairline horizontal gauge — engraved line between the two captions */
+.gauge {
+  position: relative;
+  width: 200px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+}
+.gauge-track {
+  position: relative;
+  width: 100%;
+  height: 1px;
+  background: var(--bone-edge);
+  overflow: visible;
+}
+.gauge-fill {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 0%;
+  height: 3px;
+  background: var(--brass-d);
+}
+.gauge-tick {
+  position: absolute;
+  width: 1px;
+  height: 6px;
+  background: var(--bone-edge);
+  top: 50%;
+  transform: translateY(-50%);
+}
+.gauge-tick-25 { left: 25%; }
+.gauge-tick-50 { left: 50%; }
+.gauge-tick-75 { left: 75%; }
+
+/* state colour variants */
+.state-standby   { color: var(--bone-edge); }
+.state-descend   { color: var(--navy-d); }
+.state-locked    { color: var(--crimson-d); }
+.state-release   { color: var(--brass-d); }
+.state-transit   { color: var(--crimson-d); }
+
+/* ──────────────────────────────────────────────────────────
+   Lock affordances
+   ────────────────────────────────────────────────────────── */
+@keyframes shake {
+  0%   { transform: translate(0, 0); }
+  20%  { transform: translate(-1.2px, 0.8px); }
+  40%  { transform: translate(1.2px, -0.5px); }
+  60%  { transform: translate(-0.8px, 0.5px); }
+  80%  { transform: translate(0.5px, -0.5px); }
+  100% { transform: translate(0, 0); }
+}
+.plate-frame.shaking { animation: shake 240ms cubic-bezier(0.36, 0.07, 0.19, 0.97); }
+
+.crate.settled::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: rgba(214, 175, 85, 0.10);
+  mix-blend-mode: multiply;
+  animation: gold-shimmer 900ms ease-out forwards;
+  z-index: 3;
+}
+@keyframes gold-shimmer {
+  0%   { opacity: 0; }
+  35%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes door-shut-l { from { transform: translateX(-101%); } to { transform: translateX(0); } }
+@keyframes door-shut-r { from { transform: translateX(101%);  } to { transform: translateX(0); } }
+@keyframes door-open-l { from { transform: translateX(0); } to { transform: translateX(-101%); } }
+@keyframes door-open-r { from { transform: translateX(0); } to { transform: translateX(101%);  } }
+
+/* ──────────────────────────────────────────────────────────
+   Aliasing the shaft id used by the JS to the plate-frame element
+   so screen shake still targets correctly.
+   ────────────────────────────────────────────────────────── */
+.shaft, #shaft { /* preserved for JS query stability */ }

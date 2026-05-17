@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NAPOLEON · ARCHIVUM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./crane.css" />
+  </head>
+  <body>
+
+    <!-- Single full-bleed stucco wall behind everything -->
+    <div class="wall" aria-hidden="true">
+      <svg class="wall-texture" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <defs>
+          <!-- Composed stucco filter: mottle → aggregate → pits, all in one pass -->
+          <filter id="stucco" x="0%" y="0%" width="100%" height="100%">
+            <!-- Layer 1: broad tonal mottle (entropic mineral wash) -->
+            <feTurbulence type="fractalNoise" baseFrequency="0.007" numOctaves="3" seed="11" result="mottle" />
+            <feColorMatrix in="mottle" type="matrix" values="
+              0 0 0 0 0.92
+              0 0 0 0 0.89
+              0 0 0 0 0.81
+              0 0 0 0.42 0" result="mottleTint" />
+
+            <!-- Layer 2: small dense aggregate flecks -->
+            <feTurbulence type="fractalNoise" baseFrequency="2.4" numOctaves="2" seed="3" result="agg" />
+            <feComponentTransfer in="agg" result="aggThresh">
+              <feFuncA type="discrete" tableValues="0 0 0 0 0 0 0 0 0 0 0 1 1" />
+            </feComponentTransfer>
+            <feColorMatrix in="aggThresh" type="matrix" values="
+              0 0 0 0 0.34
+              0 0 0 0 0.26
+              0 0 0 0 0.14
+              0 0 0 0.55 0" result="aggDark" />
+            <feGaussianBlur in="aggDark" stdDeviation="0.25" result="aggBlur" />
+
+            <!-- Layer 3: pits (smaller, harsher threshold) -->
+            <feTurbulence type="fractalNoise" baseFrequency="3.6" numOctaves="1" seed="17" result="pits" />
+            <feComponentTransfer in="pits" result="pitsThresh">
+              <feFuncA type="discrete" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0 0 1" />
+            </feComponentTransfer>
+            <feColorMatrix in="pitsThresh" type="matrix" values="
+              0 0 0 0 0.16
+              0 0 0 0 0.10
+              0 0 0 0 0.05
+              0 0 0 0.80 0" result="pitsDark" />
+            <feGaussianBlur in="pitsDark" stdDeviation="0.35" result="pitsBlur" />
+
+            <!-- Layer 4: flaking light crusts -->
+            <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="flakes" />
+            <feComponentTransfer in="flakes" result="flakesThresh">
+              <feFuncA type="discrete" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 1" />
+            </feComponentTransfer>
+            <feColorMatrix in="flakesThresh" type="matrix" values="
+              0 0 0 0 0.97
+              0 0 0 0 0.94
+              0 0 0 0 0.86
+              0 0 0 0.45 0" result="flakesLight" />
+
+            <!-- Layer 5: directional application swirls (long anisotropic) -->
+            <feTurbulence type="turbulence" baseFrequency="0.0035 0.045" numOctaves="2" seed="5" result="swirls" />
+            <feColorMatrix in="swirls" type="matrix" values="
+              0 0 0 0 0.28
+              0 0 0 0 0.20
+              0 0 0 0 0.10
+              0 0 0 0.20 0" result="swirlsTint" />
+
+            <!-- Merge order: bottom-up, last on top -->
+            <feMerge>
+              <feMergeNode in="mottleTint" />
+              <feMergeNode in="swirlsTint" />
+              <feMergeNode in="aggBlur" />
+              <feMergeNode in="flakesLight" />
+              <feMergeNode in="pitsBlur" />
+            </feMerge>
+          </filter>
+
+          <!-- Reusable corner fleuron -->
+          <symbol id="fleuron" viewBox="0 0 40 40">
+            <g fill="currentColor">
+              <path d="M20 8 Q24 14 20 20 Q16 14 20 8 Z" />
+              <path d="M8 20 Q14 16 20 20 Q14 24 8 20 Z" />
+              <path d="M32 20 Q26 16 20 20 Q26 24 32 20 Z" />
+              <path d="M20 32 Q24 26 20 20 Q16 26 20 32 Z" />
+              <circle cx="20" cy="20" r="1.6" />
+            </g>
+          </symbol>
+
+          <!-- Small ornamental divider -->
+          <symbol id="divider" viewBox="0 0 200 14">
+            <g fill="currentColor">
+              <rect x="0" y="6.5" width="80" height="1" />
+              <rect x="120" y="6.5" width="80" height="1" />
+              <path d="M88 7 L100 1 L112 7 L100 13 Z" />
+              <circle cx="100" cy="7" r="1.2" />
+            </g>
+          </symbol>
+        </defs>
+        <rect x="0" y="0" width="100%" height="100%" fill="#EDE3CF" filter="url(#stucco)" />
+      </svg>
+
+      <!-- Perimeter shadow vignette (very subtle), to anchor the eye -->
+      <div class="wall-vignette"></div>
+    </div>
+
+    <!-- Hairline column rails at the edges, where payload descends -->
+    <div class="rail rail-l" aria-hidden="true"></div>
+    <div class="rail rail-r" aria-hidden="true"></div>
+
+    <!-- Title plaque above the plate -->
+    <header class="title-plaque">
+      <h1 class="title">Napoleon &nbsp;·&nbsp; Archivum</h1>
+      <svg class="title-divider" viewBox="0 0 200 14" aria-hidden="true"><use href="#divider" /></svg>
+      <p class="subtitle">An Archive of Military Doctrine, in Plates</p>
+    </header>
+
+    <!-- The plate window: payload descends here -->
+    <main class="plate-frame" id="shaft">
+      <div class="plate-rule plate-rule-outer"></div>
+      <div class="plate-rule plate-rule-inner"></div>
+
+      <svg class="plate-corner plate-corner-tl" viewBox="0 0 40 40"><use href="#fleuron" /></svg>
+      <svg class="plate-corner plate-corner-tr" viewBox="0 0 40 40"><use href="#fleuron" /></svg>
+      <svg class="plate-corner plate-corner-bl" viewBox="0 0 40 40"><use href="#fleuron" /></svg>
+      <svg class="plate-corner plate-corner-br" viewBox="0 0 40 40"><use href="#fleuron" /></svg>
+
+      <div class="plate-window" id="bay">
+        <!-- Payloads (crates) are injected here by crane.js -->
+      </div>
+
+      <!-- Chains, doors, fx all sit inside the plate area now -->
+      <div class="chains" id="chains" aria-hidden="true">
+        <div class="chain chain-l" id="chainL"></div>
+        <div class="chain chain-r" id="chainR"></div>
+      </div>
+      <div class="doors" id="doors" aria-hidden="true">
+        <div class="door door-l" id="doorL">
+          <svg class="door-engraving" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid meet">
+            <g fill="none" stroke="currentColor" stroke-width="0.7">
+              <!-- Outer engraved border -->
+              <rect x="14" y="14" width="272" height="372" />
+              <rect x="20" y="20" width="260" height="360" stroke-width="0.4" />
+              <!-- Corner ornaments — small fleurons -->
+              <g stroke-width="0.5">
+                <path d="M22 22 L40 22 M22 22 L22 40" />
+                <path d="M278 22 L260 22 M278 22 L278 40" />
+                <path d="M22 378 L40 378 M22 378 L22 360" />
+                <path d="M278 378 L260 378 M278 378 L278 360" />
+                <circle cx="30" cy="30" r="1.4" fill="currentColor" />
+                <circle cx="270" cy="30" r="1.4" fill="currentColor" />
+                <circle cx="30" cy="370" r="1.4" fill="currentColor" />
+                <circle cx="270" cy="370" r="1.4" fill="currentColor" />
+              </g>
+              <!-- Upper laurel swag -->
+              <g stroke-width="0.5">
+                <path d="M60 80 Q150 60 240 80" />
+                <path d="M70 86 Q90 78 110 84" />
+                <path d="M110 84 Q130 76 150 82" />
+                <path d="M150 82 Q170 76 190 84" />
+                <path d="M190 84 Q210 78 230 86" />
+                <!-- ribbon tails -->
+                <path d="M60 80 L52 96 L62 100 L58 110" />
+                <path d="M240 80 L248 96 L238 100 L242 110" />
+              </g>
+              <!-- Lower laurel swag (mirror) -->
+              <g stroke-width="0.5">
+                <path d="M60 320 Q150 340 240 320" />
+                <path d="M70 314 Q90 322 110 316" />
+                <path d="M110 316 Q130 324 150 318" />
+                <path d="M150 318 Q170 324 190 316" />
+                <path d="M190 316 Q210 322 230 314" />
+                <path d="M60 320 L52 304 L62 300 L58 290" />
+                <path d="M240 320 L248 304 L238 300 L242 290" />
+              </g>
+              <!-- Central oval cartouche -->
+              <ellipse cx="150" cy="200" rx="78" ry="100" />
+              <ellipse cx="150" cy="200" rx="72" ry="94" stroke-width="0.4" />
+              <!-- Inner cartouche detail: 13-star ring around center -->
+              <g id="door-l-stars"></g>
+              <!-- Monogram letter "N" centered -->
+              <text x="150" y="218" text-anchor="middle"
+                font-family="Cormorant Garamond, serif"
+                font-weight="500"
+                font-size="64"
+                letter-spacing="0"
+                stroke="none"
+                fill="currentColor">N</text>
+              <!-- Banner across the monogram base -->
+              <path d="M90 240 Q150 254 210 240 L210 250 Q150 264 90 250 Z" stroke-width="0.5" />
+              <text x="150" y="248" text-anchor="middle"
+                font-family="Cormorant Garamond, serif"
+                font-size="6"
+                letter-spacing="2"
+                stroke="none"
+                fill="currentColor">NAPOLEON</text>
+            </g>
+          </svg>
+        </div>
+        <div class="door door-r" id="doorR">
+          <svg class="door-engraving" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid meet">
+            <g fill="none" stroke="currentColor" stroke-width="0.7">
+              <rect x="14" y="14" width="272" height="372" />
+              <rect x="20" y="20" width="260" height="360" stroke-width="0.4" />
+              <g stroke-width="0.5">
+                <path d="M22 22 L40 22 M22 22 L22 40" />
+                <path d="M278 22 L260 22 M278 22 L278 40" />
+                <path d="M22 378 L40 378 M22 378 L22 360" />
+                <path d="M278 378 L260 378 M278 378 L278 360" />
+                <circle cx="30" cy="30" r="1.4" fill="currentColor" />
+                <circle cx="270" cy="30" r="1.4" fill="currentColor" />
+                <circle cx="30" cy="370" r="1.4" fill="currentColor" />
+                <circle cx="270" cy="370" r="1.4" fill="currentColor" />
+              </g>
+              <g stroke-width="0.5">
+                <path d="M60 80 Q150 60 240 80" />
+                <path d="M70 86 Q90 78 110 84" />
+                <path d="M110 84 Q130 76 150 82" />
+                <path d="M150 82 Q170 76 190 84" />
+                <path d="M190 84 Q210 78 230 86" />
+                <path d="M60 80 L52 96 L62 100 L58 110" />
+                <path d="M240 80 L248 96 L238 100 L242 110" />
+              </g>
+              <g stroke-width="0.5">
+                <path d="M60 320 Q150 340 240 320" />
+                <path d="M70 314 Q90 322 110 316" />
+                <path d="M110 316 Q130 324 150 318" />
+                <path d="M150 318 Q170 324 190 316" />
+                <path d="M190 316 Q210 322 230 314" />
+                <path d="M60 320 L52 304 L62 300 L58 290" />
+                <path d="M240 320 L248 304 L238 300 L242 290" />
+              </g>
+              <ellipse cx="150" cy="200" rx="78" ry="100" />
+              <ellipse cx="150" cy="200" rx="72" ry="94" stroke-width="0.4" />
+              <g id="door-r-stars"></g>
+              <text x="150" y="218" text-anchor="middle"
+                font-family="Cormorant Garamond, serif"
+                font-weight="500"
+                font-size="64"
+                letter-spacing="0"
+                stroke="none"
+                fill="currentColor">A</text>
+              <path d="M90 240 Q150 254 210 240 L210 250 Q150 264 90 250 Z" stroke-width="0.5" />
+              <text x="150" y="248" text-anchor="middle"
+                font-family="Cormorant Garamond, serif"
+                font-size="6"
+                letter-spacing="2"
+                stroke="none"
+                fill="currentColor">ARCHIVUM</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="fx" id="fx" aria-hidden="true">
+        <div class="dust dust-l" id="dustL"></div>
+        <div class="dust dust-r" id="dustR"></div>
+      </div>
+    </main>
+
+    <!-- Caption beneath the plate -->
+    <section class="caption">
+      <div class="caption-row">
+        <span class="caption-key">Plate</span>
+        <span class="caption-val"><span id="counter">01</span> &nbsp;of&nbsp; 15</span>
+      </div>
+      <div class="caption-row caption-state">
+        <span class="caption-key">Status</span>
+        <span class="caption-val" id="state">Standby</span>
+      </div>
+    </section>
+
+    <!-- Footer: control hint left, depth read right, hairline gauge between -->
+    <footer class="apparatus">
+      <span class="control">
+        <span class="control-key">Control</span>
+        <span class="control-val">Scroll to descend</span>
+      </span>
+
+      <div class="gauge" aria-hidden="true">
+        <div class="gauge-track">
+          <div class="gauge-fill" id="gauge"></div>
+        </div>
+        <div class="gauge-tick gauge-tick-25"></div>
+        <div class="gauge-tick gauge-tick-50"></div>
+        <div class="gauge-tick gauge-tick-75"></div>
+      </div>
+
+      <span class="depth">
+        <span class="control-key">Depth</span>
+        <span class="control-val" id="depthRead">0.00</span>
+      </span>
+    </footer>
+
+    <!-- Star rings inside the door cartouches -->
+    <script>
+      (function () {
+        const starPath = (x, y, s) => {
+          const pts = [];
+          for (let i = 0; i < 10; i++) {
+            const ang = -Math.PI / 2 + i * Math.PI / 5;
+            const r = i % 2 === 0 ? s : s * 0.42;
+            pts.push((x + Math.cos(ang) * r).toFixed(2) + ',' + (y + Math.sin(ang) * r).toFixed(2));
+          }
+          return 'M' + pts.join(' L') + 'Z';
+        };
+        const ring = (sel, n, cx, cy, rx, ry, size) => {
+          const el = document.querySelector(sel);
+          if (!el) return;
+          let svg = '';
+          for (let i = 0; i < n; i++) {
+            const ang = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+            const x = cx + Math.cos(ang) * rx;
+            const y = cy + Math.sin(ang) * ry;
+            svg += '<path d="' + starPath(x, y, size) + '" stroke-width="0.2" fill="currentColor" fill-opacity="0.7" />';
+          }
+          el.innerHTML = svg;
+        };
+        ring('#door-l-stars', 13, 150, 200, 64, 84, 2.4);
+        ring('#door-r-stars', 13, 150, 200, 64, 84, 2.4);
+      })();
+    </script>
+    <script src="./crane.js"></script>
+  </body>
+</html>

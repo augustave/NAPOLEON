@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NAPOLEON Archive Player</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell" aria-label="NAPOLEON archival animation player">
+      <section class="packaging-grid">
+        <aside class="spine spine-left" aria-label="Reel specification spine">
+          <p>NAPOLEON</p>
+          <span>SEQ-1477-795</span>
+          <span>15 FRAMES</span>
+          <span>FLAT ARCHIVE</span>
+        </aside>
+
+        <section class="hero-panel" aria-label="Animation playback">
+          <div class="top-rail">
+            <div>
+              <p class="eyebrow">ARCHIVE UNIT / IMAGE CARGO</p>
+              <h1>NAPOLEON</h1>
+            </div>
+            <div class="stamp" aria-label="French flag archive marker">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </div>
+
+          <div class="viewer-grid">
+            <div class="viewer-stage">
+              <div class="registration registration-a"></div>
+              <div class="registration registration-b"></div>
+              <img id="frameImage" src="./Frame 2.png" alt="NAPOLEON animation frame" />
+            </div>
+
+            <aside class="warning-column" aria-label="Playback warnings and archive metadata">
+              <div class="warning-icon" aria-hidden="true">
+                <span></span>
+              </div>
+              <div class="sticker-layer">
+                <span>PROOF</span>
+                <strong id="frameCode">FRAME 01</strong>
+              </div>
+              <p class="vertical-copy">HANDLE AS SEQUENCE / DO NOT SEPARATE FRAMES</p>
+              <dl>
+                <div>
+                  <dt>MODE</dt>
+                  <dd>LOOP</dd>
+                </div>
+                <div>
+                  <dt>RATE</dt>
+                  <dd><span id="rateReadout">40</span></dd>
+                </div>
+                <div>
+                  <dt>STATE</dt>
+                  <dd id="stateReadout">RUN</dd>
+                </div>
+              </dl>
+            </aside>
+          </div>
+        </section>
+
+        <aside class="spine spine-right" aria-label="Vertical technical checklist">
+          <label><input type="checkbox" checked />NAVY INK</label>
+          <label><input type="checkbox" checked />CREAM STOCK</label>
+          <label><input type="checkbox" checked />ORANGE ALERT</label>
+          <label><input type="checkbox" checked />NO GRADIENT</label>
+        </aside>
+
+        <section class="control-panel" aria-label="Animation controls">
+          <div class="transport">
+            <button id="playToggle" type="button" aria-pressed="true">PAUSE</button>
+            <button id="prevFrame" type="button" aria-label="Previous frame">←</button>
+            <button id="nextFrame" type="button" aria-label="Next frame">→</button>
+          </div>
+
+          <label class="range-block">
+            <span>FRAME INDEX</span>
+            <input id="frameRange" type="range" min="0" max="14" value="0" />
+          </label>
+
+          <label class="range-block compact">
+            <span>FRAME RATE</span>
+            <input id="speedRange" type="range" min="20" max="100" step="10" value="40" />
+          </label>
+
+          <div class="numeric-readout" aria-live="polite">
+            <span id="currentFrame">01</span>
+            <span>/</span>
+            <span>15</span>
+          </div>
+        </section>
+
+        <section class="contact-strip" aria-label="Frame contact strip">
+          <div class="strip-label">
+            <span>CONTACT</span>
+            <strong>FRAME CATALOG</strong>
+          </div>
+          <div id="thumbStrip" class="thumb-strip"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
